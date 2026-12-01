@@ -83,14 +83,19 @@ if(TARGET gufo_ricursive_reference)
 endif()
 
 # Tests (CPU only). `ricursive_tests` builds every test binary so ctest never
-# runs a stale one. Fixture locations default to the staging tree and can be
+# runs a stale one. Fixture locations default to ${RICURSIVE_STAGE} and can be
 # overridden with RICURSIVE_FIXTURES / RICURSIVE_ORACLE_OUT / RICURSIVE_S1_DIR.
 if(BUILD_TESTING AND NOT TARGET ricursive_tests)
   add_custom_target(ricursive_tests)
 endif()
 
-set(RICURSIVE_STAGE "/server/staging/ripple-gufo" CACHE PATH
-  "ricursive fixtures and oracle files (fixtures/, oracle/, ref/hf/)")
+if(DEFINED ENV{RICURSIVE_STAGE})
+  set(_ricursive_stage_default "$ENV{RICURSIVE_STAGE}")
+else()
+  set(_ricursive_stage_default "${CMAKE_CURRENT_LIST_DIR}/ricursive-stage")
+endif()
+set(RICURSIVE_STAGE "${_ricursive_stage_default}" CACHE PATH
+  "ricursive fixtures and oracle files (fixtures/, oracle/, ref/hf/); default $RICURSIVE_STAGE or <extension>/ricursive-stage")
 
 # _ricursive_test(name [LABELS l...] [ARGS a...] [TIMEOUT s] SOURCES ...
 #                 LINK_LIBRARIES ...): one binary, one ctest entry. Labels

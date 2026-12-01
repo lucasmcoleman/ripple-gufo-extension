@@ -457,11 +457,13 @@ void CheckDevice(const std::string& path) {
 int main(int argc, char** argv) {
   const bool gpu = argc > 1 && std::string(argv[1]) == "gpu";
   const char* real_env = std::getenv("RICURSIVE_REAL_GGUF");
-  const std::string real = real_env != nullptr
-      ? real_env
-      : "/server/ai/models/AtomicChat/Ripple-65B-Preview-GGUF/Ripple-65B-Preview-AD-Q4_K_M.gguf";
+  // RICURSIVE_REAL_GGUF = path to Ripple-65B-Preview-AD-Q4_K_M.gguf (unset: the real-model checks skip).
+  const std::string real = real_env != nullptr ? real_env : "";
   const char* fix_env = std::getenv("RICURSIVE_FIXTURES");
-  const std::string fixtures = fix_env != nullptr ? fix_env : "/server/staging/ripple-gufo/fixtures";
+  const char* stage_env = std::getenv("RICURSIVE_STAGE");
+  const std::string fixtures =
+      fix_env != nullptr ? std::string(fix_env)
+                         : std::string(stage_env != nullptr ? stage_env : "ricursive-stage") + "/fixtures";
 
   int skipped = 0;
   const int rc = ricursive_test::Run([&] {

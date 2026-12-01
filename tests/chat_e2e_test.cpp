@@ -20,7 +20,8 @@ namespace rt = ::ricursive::text;
 namespace {
 
 constexpr std::int32_t kImStart = 100264, kImEnd = 100265, kEndOfText = 100257;
-const char* kLlamaTokenize = "/server/programming/llama.cpp-ripple/build/bin/llama-tokenize";
+// llama.cpp's llama-tokenize: LLAMA_TOKENIZE, else found on PATH.
+const std::string kLlamaTokenize = EnvOr("LLAMA_TOKENIZE", "llama-tokenize");
 
 std::string ReadAll(const std::string& path) {
   std::ifstream in(path, std::ios::binary);
@@ -35,7 +36,7 @@ std::vector<std::int32_t> LlamaTokenize(const std::string& vocab, const std::str
   Require(fd >= 0, "mkstemp");
   close(fd);
   { std::ofstream(name, std::ios::binary) << text; }
-  const std::string command = std::string(kLlamaTokenize) + " -m " + vocab + " --ids --no-bos -f " + name + " 2>/dev/null";
+  const std::string command = kLlamaTokenize + " -m " + vocab + " --ids --no-bos -f " + name + " 2>/dev/null";
   FILE* pipe = popen(command.c_str(), "r");
   Require(pipe != nullptr, "popen llama-tokenize");
   std::string out;

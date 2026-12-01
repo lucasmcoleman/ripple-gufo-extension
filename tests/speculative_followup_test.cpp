@@ -14,6 +14,7 @@
 // StepMultiTokenDecode, the preview, Commit and Cancel with their checkpoint bound): see Serve::Run.
 // Argument: "all", "<group>:<fixture>" or a comma separated list, then the directory of the tiny drafters.
 // RICURSIVE_TEST_DRAFTER=ops: the proposals come from the drafter executor (docs/DRAFTER-S2.md).
+#include "tests/paths.hpp"
 #include "tests/spec_util.hpp"
 
 #if !defined(ENGINE_ENABLE_HIP)
@@ -1044,7 +1045,7 @@ void FlowTests(const TinyFixture& f, const DraftBackend& be, const std::string& 
 
 int main(int argc, char** argv) {
   const std::string filter = argc > 1 ? argv[1] : "all";
-  const std::string dir = argc > 2 ? argv[2] : "/server/staging/ripple-gufo/perf/stage4";
+  const std::string dir = argc > 2 ? argv[2] : ricursive_test::StageDir() + "/perf/stage4";
   const auto wants = [&](const char* group, const TinyFixture& f) {
     const std::string want = std::string(group) + ":" + f.name;
     for (std::size_t at = 0; at <= filter.size();) {

@@ -10,7 +10,7 @@ set -u
 MODEL=$1 PREFIX=$2 MODE=$3
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BUILD_DIR=${BUILD_DIR:?BUILD_DIR must be set}
-STAGE=${RICURSIVE_STAGE:-/server/staging/ripple-gufo}
+STAGE=${RICURSIVE_STAGE:?set RICURSIVE_STAGE (or SCORE_PYTHON)}
 PY=${SCORE_PYTHON:-$STAGE/venv/bin/python}
 TOOL=$BUILD_DIR/ricursive_gpu_logits
 case $MODE in

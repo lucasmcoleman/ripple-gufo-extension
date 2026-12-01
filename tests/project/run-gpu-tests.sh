@@ -2,17 +2,17 @@
 # Runs every GPU invocation of work package A through the GPU admission lock, one invocation per lock
 # acquisition, and prints a PASS/FAIL/SKIP table. Never runs a GPU test outside the lock.
 #
-#   BUILD_DIR   build directory of tests/project (default /server/staging/ripple-gufo/s2-project/build)
+#   BUILD_DIR   build directory of tests/project (required)
 #   WAIT        seconds gpu-lock-exec waits for admission per attempt (default 120)
 #   RETRY_SLEEP seconds before the second attempt after a refusal (exit 75), default 240
 #   ONLY        optional grep pattern: run only invocations whose name matches
 # Exit status: 0 if nothing failed (SKIPs allowed), 1 if any invocation FAILED.
 set -u
-BUILD_DIR=${BUILD_DIR:-/server/staging/ripple-gufo/s2-project/build}
+BUILD_DIR=${BUILD_DIR:?set BUILD_DIR to the tests/project build directory}
 WAIT=${WAIT:-120}
 RETRY_SLEEP=${RETRY_SLEEP:-240}
-LOCK_EXEC=/server/staging/gpu-serialization-20260929/gpu-lock-exec
-export GPU_ADMISSION_LOCK=/server/state/gpu-admission/gpu.lock
+LOCK_EXEC=${GPU_LOCK_EXEC:-gpu-lock-exec}
+export GPU_ADMISSION_LOCK=${GPU_ADMISSION_LOCK:-${TMPDIR:-/tmp}/gpu-admission.lock}
 PROJ="$BUILD_DIR/ricursive_projection_ops_test"
 EMB="$BUILD_DIR/ricursive_embed_test"
 LOGDIR=${LOGDIR:-$BUILD_DIR/gpu-test-logs}

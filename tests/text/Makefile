@@ -2,14 +2,16 @@
 CXX      ?= /usr/bin/c++
 CXXFLAGS ?= -std=c++20 -O2 -Wall -Wextra
 ICU_LIBS ?= -licuuc
-S1       ?= /server/staging/ripple-gufo/s1-text
-STAGE    ?= /server/staging/ripple-gufo
+# STAGE: fixture/oracle tree; from RICURSIVE_STAGE in the environment, else ./ricursive-stage.
+STAGE    ?= $(or $(RICURSIVE_STAGE),ricursive-stage)
+S1       ?= $(STAGE)/s1-text
 VOCAB    ?= $(STAGE)/fixtures/vocab-only.gguf
 TOKGOLD  ?= $(STAGE)/oracle/tok-goldens.jsonl
 CHATGOLD ?= $(STAGE)/oracle/chat-goldens.jsonl
 PY       ?= $(STAGE)/venv/bin/python
 HFPY     ?= $(S1)/hfvenv/bin/python
-LLAMA    ?= /server/programming/llama.cpp-ripple
+# LLAMA: path to a built llama.cpp checkout.
+LLAMA    ?= llama.cpp
 BUILD    ?= build
 SRC       = ../../src/text
 TOOLS     = ../../tools/text

@@ -1,14 +1,17 @@
 # Standalone build of ricursive work package A (projections + embedding) against the prebuilt public
 # gufo libraries. Not part of extension.cmake. Configure and build:
-#   source /server/programming/gufo-ripple/env.sh
-#   cmake -S tests/project -B /server/staging/ripple-gufo/s2-project/build -G Ninja
-#   nice -n 10 cmake --build /server/staging/ripple-gufo/s2-project/build -j2
+#   source <your ROCm/gufo environment>   # then set GUFO_SRC / GUFO_BUILD
+#   cmake -S tests/project -B build-project -G Ninja -DGUFO_SRC=/path/to/gufo -DGUFO_BUILD=/path/to/gufo/build
+#   nice -n 10 cmake --build build-project -j2
 # Run the GPU tests only through run-gpu-tests.sh (GPU admission lock).
 cmake_minimum_required(VERSION 3.24)
 
-set(GUFO_SRC "/server/programming/gufo-ripple/gufo" CACHE PATH "gufo source tree (public headers)")
-set(GUFO_BUILD "/server/programming/gufo-ripple/build-release" CACHE PATH "built gufo (read-only)")
-set(ROCM "/opt/rocm-7.2.2" CACHE PATH "ROCm install")
+set(GUFO_SRC "" CACHE PATH "gufo source tree (public headers)")
+set(GUFO_BUILD "" CACHE PATH "built gufo (read-only)")
+if(NOT GUFO_SRC OR NOT GUFO_BUILD)
+  message(FATAL_ERROR "set -DGUFO_SRC=<gufo checkout> and -DGUFO_BUILD=<gufo build dir>")
+endif()
+set(ROCM "/opt/rocm" CACHE PATH "ROCm install")
 set(CMAKE_HIP_COMPILER "${ROCM}/lib/llvm/bin/clang++" CACHE FILEPATH "")
 set(CMAKE_HIP_ARCHITECTURES gfx1151 CACHE STRING "")
 if(NOT CMAKE_BUILD_TYPE)

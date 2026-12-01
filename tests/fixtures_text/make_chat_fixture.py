@@ -4,14 +4,14 @@ tokenizer.* / general.* key copied from fixtures/vocab-only.gguf) with tiny
 random `ricursive` weights, vocab 100352, hidden size 128.
 
 usage: make_chat_fixture.py VOCAB_ONLY.gguf OUT.gguf [SEED]
-Needs numpy and llama.cpp's gguf-py (GGUF_PY, default
-/server/programming/llama.cpp-ripple/gguf-py). F32 weights, about 105 MB; the
+Needs numpy and llama.cpp's gguf-py (set GGUF_PY to its gguf-py
+directory; required). F32 weights, about 105 MB; the
 file is generated into the build directory and never committed.
 """
 import os
 import sys
 
-sys.path.insert(0, os.environ.get("GGUF_PY", "/server/programming/llama.cpp-ripple/gguf-py"))
+sys.path.insert(0, os.environ["GGUF_PY"] if "GGUF_PY" in os.environ else sys.exit("set GGUF_PY to llama.cpp's gguf-py directory"))
 import numpy as np
 import gguf
 from gguf import GGUFWriter

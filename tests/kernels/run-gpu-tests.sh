@@ -9,8 +9,8 @@
 # worked around. Exit 77 = the test itself found no GPU.
 set -u
 BUILD=${1:-build-kernels}
-LOCK_EXEC=${GPU_LOCK_EXEC:-/server/staging/gpu-serialization-20260929/gpu-lock-exec}
-export GPU_ADMISSION_LOCK=${GPU_ADMISSION_LOCK:-/server/state/gpu-admission/gpu.lock}
+LOCK_EXEC=${GPU_LOCK_EXEC:-gpu-lock-exec}
+export GPU_ADMISSION_LOCK=${GPU_ADMISSION_LOCK:-${TMPDIR:-/tmp}/gpu-admission.lock}
 WAIT=${GPU_LOCK_WAIT:-120}
 
 TESTS=(

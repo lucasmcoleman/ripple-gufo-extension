@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pooled scorer for the S3 real-weights test: two directories of per-text float32 logits files.
 
-  /server/staging/ripple-gufo/venv/bin/python tools/score_pooled.py --vocab N \
+  python tools/score_pooled.py --vocab N \
       --ref-dir llama-dir --test-dir gufo-dir \
       [--floor-ref-dir llama-run-A --floor-test-dir llama-run-B] [--tokens-dir DIR] \
       [--worst 10] [--decades 1.0] [--jobs 8] [--tsv OUT.tsv] [--names-file F]

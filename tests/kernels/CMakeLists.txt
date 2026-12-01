@@ -1,6 +1,6 @@
 # Standalone build of the ricursive GPU kernels and their tests, without gufo.
 #
-#   source /server/programming/gufo-ripple/env.sh
+#   source <your ROCm/gufo environment>
 #   cmake -S tests/kernels -B build-kernels -G Ninja \
 #         -DCMAKE_HIP_COMPILER=/opt/rocm-7.2.2/lib/llvm/bin/clang++
 #   nice -n 10 cmake --build build-kernels -j2

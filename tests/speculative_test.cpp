@@ -39,6 +39,7 @@
 #include <utility>
 
 #include "tests/draft_rig.hpp"
+#include "tests/paths.hpp"
 #include "tests/draft_util.hpp"
 
 #if !defined(ENGINE_ENABLE_HIP)
@@ -1102,7 +1103,7 @@ void DriverTest(const TinyFixture& f, const std::string& dir) {
 
 int main(int argc, char** argv) {
   const std::string filter = argc > 1 ? argv[1] : "all";
-  const std::string dir = argc > 2 ? argv[2] : "/server/staging/ripple-gufo/perf/stage4";
+  const std::string dir = argc > 2 ? argv[2] : ricursive_test::StageDir() + "/perf/stage4";
   // "all", one "<group>:<fixture>", or several of them separated by commas.
   const auto wants = [&](const char* group, const TinyFixture& f) {
     const std::string want = std::string(group) + ":" + f.name;

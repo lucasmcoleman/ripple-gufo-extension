@@ -51,7 +51,7 @@
 #                                          fixture; tests/gate-prompt.sh)
 #
 # Rules: never a GPU program outside the lock wrapper:
-#   GPU_ADMISSION_LOCK=/server/state/gpu-admission/gpu.lock gpu-lock-exec -w WAIT -- CMD
+#   GPU_ADMISSION_LOCK=/path/to/gpu.lock gpu-lock-exec -w WAIT -- CMD
 # An exit 75 (lock or memory gate refused) is recorded as LOCKED(75), is never
 # retried and ends the run's attempts (the remaining invocations are listed as
 # LOCKED(75) "not tried"): waiting out the lock once per invocation would only
@@ -68,16 +68,16 @@
 # Exit: 0 all PASS; 1 at least one FAIL; 2 no FAIL but something unverified.
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-export BUILD_DIR=${BUILD_DIR:-/server/programming/gufo-ripple/build-test/extensions/build/ricursive/build}
-export GUFO_BIN=${GUFO_BIN:-/server/programming/gufo-ripple/build-ric-release/gufo}
+export BUILD_DIR=${BUILD_DIR:?set BUILD_DIR to the directory holding the ricursive_*_test binaries}
+export GUFO_BIN=${GUFO_BIN:-gufo}   # the gufo binary built with this extension (default: on PATH)
 export CHAT_FIXTURE=${CHAT_FIXTURE:-$BUILD_DIR/chat-tiny.gguf}
 WAIT=${GPU_LOCK_WAIT:-120}
 INV_TIMEOUT=${INVOCATION_TIMEOUT:-180}
-LOCK_EXEC=${GPU_LOCK_EXEC:-/server/staging/gpu-serialization-20260929/gpu-lock-exec}
-export GPU_ADMISSION_LOCK=${GPU_ADMISSION_LOCK:-/server/state/gpu-admission/gpu.lock}
-OUT_ROOT=${GATES_OUT:-/server/staging/ripple-gufo/gpu-gates}
+LOCK_EXEC=${GPU_LOCK_EXEC:-gpu-lock-exec}   # wrapper that takes the GPU admission lock (default: on PATH)
+export GPU_ADMISSION_LOCK=${GPU_ADMISSION_LOCK:-${TMPDIR:-/tmp}/gpu-admission.lock}
+OUT_ROOT=${GATES_OUT:-./gpu-gates}
 ONLY=${ONLY:-}
-STAGE_DIR=${RICURSIVE_STAGE:-/server/staging/ripple-gufo}   # fixtures/tinyB.gguf and perf/ (the drafters' fixtures)
+STAGE_DIR=${RICURSIVE_STAGE:-ricursive-stage}   # fixtures/tinyB.gguf and perf/ (the drafters' fixtures)
 
 GATES=(kernel_ops attention_ops projection_ops embed executor_test executor_contract
        drafter_op_shapes drafter_ops drafter_op_shapes_tiled drafter_ops_tiled engine_tests engine_logits engine_prompt)

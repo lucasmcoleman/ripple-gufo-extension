@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score two float32 logits files [T][vocab] (ripple_logits / ricursive_gpu_logits format).
 
-  /server/staging/ripple-gufo/venv/bin/python tools/score_logits.py REF.f32 TEST.f32 --vocab N
+  python tools/score_logits.py REF.f32 TEST.f32 --vocab N
          [--max-abs X] [--min-top1 F]
 
 REF is the reference (llama.cpp), TEST the engine under test. KL is KL(REF || TEST) per

@@ -394,11 +394,10 @@ int main() {
     RealHeader("standin-ad-q4km", head_b, 40426079712ULL, dir);
     // The real file itself (mapped read-only; only metadata and tensor infos
     // are parsed, no tensor data is touched). Skipped when absent.
-    const std::string real = EnvOr(
-        "RICURSIVE_REAL_MODEL",
-        "/server/ai/models/AtomicChat/Ripple-65B-Preview-GGUF/Ripple-65B-Preview-AD-Q4_K_M.gguf");
-    if (!fs::exists(real)) {
-      std::cout << "SKIP real model file (not found): " << real << '\n';
+    // RICURSIVE_REAL_MODEL = path to Ripple-65B-Preview-AD-Q4_K_M.gguf (unset: skipped).
+    const std::string real = EnvOr("RICURSIVE_REAL_MODEL", "");
+    if (real.empty() || !fs::exists(real)) {
+      std::cout << "SKIP real model file (RICURSIVE_REAL_MODEL unset or not found): " << real << '\n';
       return;
     }
     std::string error;

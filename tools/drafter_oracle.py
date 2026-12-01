@@ -56,9 +56,10 @@ from pathlib import Path
 import numpy as np
 
 UPSTREAM_SHA256 = "f55b7fe0a4c0b3073e0f9cdce547cce29f4b8e2168c4d2818760007c43b7651e"
-# The same pin as /server/programming/gufo-ripple/gufo/tools/qwen27b/dflash_reference.py:21-22.
+# The same pin as <gufo checkout>/tools/qwen27b/dflash_reference.py:21-22.
 UPSTREAM_REVISION = "07ebd93db9f472af339b644bb70221ad8428328a"
-DEFAULT_UPSTREAM = "/server/staging/ripple-gufo/ref/dflash2/zlab-07ebd93-dflash_model.py"
+DEFAULT_UPSTREAM = os.path.join(os.environ.get("RICURSIVE_STAGE", "ricursive-stage"),
+                                "ref/dflash2/zlab-07ebd93-dflash_model.py")
 CARD_PARAMS = 4_037_752_064  # model card
 CARD_TENSORS = 81  # GGUF tensor count (15 per layer x 5 + fc, enc norm, final norm, 3 selector tensors)
 MAX_D = 15
@@ -1054,7 +1055,8 @@ def main() -> int:
         s.add_argument("--threads", type=int, default=None)
         if name == "selfcheck":
             s.add_argument("--card", action="store_true", help="also check the real file against the model card")
-            s.add_argument("--card-config", default="/server/staging/ripple-gufo/perf/pr31904-build/cards/config.json")
+            s.add_argument("--card-config", default=os.path.join(os.environ.get("RICURSIVE_STAGE", "ricursive-stage"),
+                                                              "perf/pr31904-build/cards/config.json"))
             s.add_argument("--ctx", type=int, default=24, help="context rows for the random-input checks")
             s.add_argument("--json-out")
         if name == "run":

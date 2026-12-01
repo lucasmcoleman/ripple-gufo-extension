@@ -6,7 +6,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 GATES=$HERE/run-gpu-gates.sh
-ROOT=${SELFTEST_DIR:-/server/staging/ripple-gufo/s2-exec/gates-selftest}
+ROOT=${SELFTEST_DIR:-${TMPDIR:-/tmp}/ricursive-gates-selftest}
 rm -rf "$ROOT"; mkdir -p "$ROOT/bin" "$ROOT/out"
 CALLS=$ROOT/wrapper-calls.log
 
